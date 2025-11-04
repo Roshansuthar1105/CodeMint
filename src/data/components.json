@@ -267,6 +267,17 @@
         ],
         "contributor": "Nandan P Aghera",
         "contributor_github":"https://github.com/Nandan29300"
+    },
+    {
+        "title": "Ripple Card",
+        "path": "RippleCard",
+        "tags": [
+            "UI",
+            "animation",
+            "card"
+        ],
+        "contributor": "Nandan P Aghera",
+        "contributor_github":"https://github.com/Nandan29300"
     }
 ]
 
