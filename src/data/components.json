@@ -220,6 +220,43 @@
         ],
         "contributor": "Aryan Agarwal",
         "contributor_github":"https://github.com/Aryanam031"
+    },
+    {
+        "title": "Glow Border Button",
+        "path": "GlowBorderButton",
+        "tags": [
+            "button",
+            "UI",
+            "glow",
+            "hover",
+            "animation"
+        ],
+        "contributor": "Nandan P Aghera",
+        "contributor_github":"https://github.com/Nandan29300"
+    },
+    {
+        "title": "Bouncing-Loader",
+        "path": "BouncingLoader",
+        "tags": [
+            "Loader",
+            "UI",
+            "minimal",
+            "animation"
+        ],
+        "contributor": "Nandan P Aghera",
+        "contributor_github":"https://github.com/Nandan29300"
+    },
+    {
+        "title": "Tilt-Glass-Card",
+        "path": "TiltGlassCard",
+        "tags": [
+            "Card",
+            "UI",
+            "hover",
+            "glassmorphism"
+        ],
+        "contributor": "Nandan P Aghera",
+        "contributor_github":"https://github.com/Nandan29300"
     }
 ]
 
