@@ -257,6 +257,16 @@
         ],
         "contributor": "Nandan P Aghera",
         "contributor_github":"https://github.com/Nandan29300"
+    },
+    {
+        "title": "Morphing Blob",
+        "path": "MorphingBlob",
+        "tags": [
+            "UI",
+            "animation"
+        ],
+        "contributor": "Nandan P Aghera",
+        "contributor_github":"https://github.com/Nandan29300"
     }
 ]
 
