@@ -220,6 +220,19 @@
         ],
         "contributor": "Aryan Agarwal",
         "contributor_github":"https://github.com/Aryanam031"
+    },
+        {
+        "title": "Glow Border Button",
+        "path": "GlowBorderButton",
+        "tags": [
+            "button",
+            "UI",
+            "glow",
+            "hover",
+            "animation"
+        ],
+        "contributor": "Nandan P Aghera",
+        "contributor_github":"https://github.com/Nandan29300"
     }
 ]
 
