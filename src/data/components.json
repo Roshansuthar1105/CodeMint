@@ -245,8 +245,19 @@
         ],
         "contributor": "Nandan P Aghera",
         "contributor_github":"https://github.com/Nandan29300"
+    },
+    {
+        "title": "Tilt-Glass-Card",
+        "path": "TiltGlassCard",
+        "tags": [
+            "Card",
+            "UI",
+            "hover",
+            "glassmorphism"
+        ],
+        "contributor": "Nandan P Aghera",
+        "contributor_github":"https://github.com/Nandan29300"
     }
-
 ]
 
 
