@@ -221,7 +221,7 @@
         "contributor": "Aryan Agarwal",
         "contributor_github":"https://github.com/Aryanam031"
     },
-        {
+    {
         "title": "Glow Border Button",
         "path": "GlowBorderButton",
         "tags": [
@@ -233,7 +233,20 @@
         ],
         "contributor": "Nandan P Aghera",
         "contributor_github":"https://github.com/Nandan29300"
+    },
+    {
+        "title": "Bouncing-Loader",
+        "path": "BouncingLoader",
+        "tags": [
+            "Loader",
+            "UI",
+            "minimal",
+            "animation"
+        ],
+        "contributor": "Nandan P Aghera",
+        "contributor_github":"https://github.com/Nandan29300"
     }
+
 ]
 
 
