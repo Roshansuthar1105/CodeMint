@@ -39,6 +39,41 @@ const Home = () => {
       icon: "🌈",
       color: "from-indigo-500 to-purple-500",
     },
+    {
+    title: "Icons Library",
+    description: "Huge collection of SVG & animated icons",
+    path: "/icons",
+    icon: "🔗",
+    color: "from-yellow-500 to-orange-500",
+  },
+  {
+    title: "Gradient Maker",
+    description: "Generate stunning gradients instantly",
+    path: "/gradients",
+    icon: "🌅",
+    color: "from-pink-500 to-yellow-500",
+  },
+  {
+    title: "Button Styles",
+    description: "100+ modern button designs with hover effects",
+    path: "/buttons",
+    icon: "🔘",
+    color: "from-red-500 to-rose-500",
+  },
+  {
+    title: "Glassmorphism UI",
+    description: "Beautiful glass-style UI components",
+    path: "/glass",
+    icon: "🧊",
+    color: "from-cyan-500 to-blue-500",
+  },
+  {
+    title: "Shadows & Elevation",
+    description: "Cool shadow presets for modern UIs",
+    path: "/shadows",
+    icon: "🌑",
+    color: "from-gray-600 to-black",
+  },
   ];
 
   return (
@@ -112,7 +147,11 @@ const Home = () => {
                 }}
               >
                 <Link to={section.path} className="block group">
-                  <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 h-full border border-gray-200 dark:border-slate-700 overflow-hidden transform-gpu perspective-1000">
+                  <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 
+     h-[260px] md:h-[280px] 
+     border border-gray-200 dark:border-slate-700 overflow-hidden 
+     flex flex-col justify-between">
+
                     <div
                       className={`h-3 bg-gradient-to-r ${section.color}`}
                     ></div>
