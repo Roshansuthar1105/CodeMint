@@ -1,5 +1,5 @@
-// src/pages/ColorUtilities/ColorUtilities.jsx
 import { useState, useEffect } from "react";
+// eslint-disable-next-line
 import { motion } from "framer-motion";
 import colorsData from "../../data/colors.json";
 import { copyToClipboard } from "../../utils/copyToClipboard";
@@ -12,27 +12,26 @@ const ColorUtilities = () => {
   const [copyFeedback, setCopyFeedback] = useState(null);
 
   useEffect(() => {
-    // Get the fragment identifier from the URL
     const hash = decodeURIComponent(window.location.hash.slice(1));
     if (hash) {
-      // Find the color item that matches the hash
-      const targetColor = colors.find(color => 
-        color.name?.toLowerCase().replace(/\s+/g, '-') === hash ||
-        color.path?.toLowerCase() === hash
+      const targetColor = colors.find(
+        (color) =>
+          color.name?.toLowerCase().replace(/\s+/g, "-") === hash ||
+          color.path?.toLowerCase() === hash
       );
-      
+
       if (targetColor) {
-        // If the color exists but is filtered out, show its type
         setSelectedType(targetColor.type);
-        
-        // Scroll to the element after a short delay to ensure rendering
+
         setTimeout(() => {
           const element = document.getElementById(hash);
           if (element) {
-            element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            // Add a highlight effect
-            element.classList.add('highlight-animation');
-            setTimeout(() => element.classList.remove('highlight-animation'), 2000);
+            element.scrollIntoView({ behavior: "smooth", block: "center" });
+            element.classList.add("highlight-animation");
+            setTimeout(
+              () => element.classList.remove("highlight-animation"),
+              2000
+            );
           }
         }, 100);
       }
@@ -70,8 +69,7 @@ const ColorUtilities = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-pink-50 to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -89,13 +87,12 @@ const ColorUtilities = () => {
           </p>
         </motion.div>
 
-        {/* Copy Feedback Toast */}
         {copyFeedback && (
           <motion.div
             initial={{ opacity: 0, y: -20, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.9 }}
-            className="fixed top-6 right-6 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 py-3 rounded-xl shadow-2xl z-50 flex items-center gap-2 border border-green-400"
+            className="fixed top-24 right-6 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 py-3 rounded-xl shadow-2xl z-50 flex items-center gap-2 border border-green-400"
           >
             <div className="w-5 h-5 bg-white/20 rounded-full flex items-center justify-center">
               <FiCheck className="w-3 h-3" />
@@ -104,8 +101,7 @@ const ColorUtilities = () => {
           </motion.div>
         )}
 
-        {/* Type Filters */}
-        <div className="flex flex-wrap gap-2 justify-center mb-6">
+        <div className="flex flex-wrap gap-2 justify-center mb-8">
           {types.map((type) => (
             <motion.button
               key={type}
@@ -123,36 +119,39 @@ const ColorUtilities = () => {
           ))}
         </div>
 
-        {/* Highlight animation styles */}
         <style jsx>{`
           @keyframes highlightPulse {
-            0% { box-shadow: 0 0 0 0 rgba(147, 51, 234, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(147, 51, 234, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(147, 51, 234, 0); }
+            0% {
+              box-shadow: 0 0 0 0 rgba(147, 51, 234, 0.7);
+            }
+            70% {
+              box-shadow: 0 0 0 10px rgba(147, 51, 234, 0);
+            }
+            100% {
+              box-shadow: 0 0 0 0 rgba(147, 51, 234, 0);
+            }
           }
           .highlight-animation {
             animation: highlightPulse 2s ease-in-out;
           }
         `}</style>
 
-        {/* Colors Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredColors.map((color, index) => (
             <motion.div
               key={color.name}
-              id={color.name?.toLowerCase().replace(/\s+/g, '-')}
+              id={color.name?.toLowerCase().replace(/\s+/g, "-")}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              whileHover={{ scale: 1.02, transition: { duration: 0.3 }} }
+              whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
               transition={{
                 delay: index * 0.05,
                 duration: 0.3,
                 scale: { duration: 0.2 },
               }}
-              className="bg-white dark:bg-slate-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-slate-700 group"
+              className="bg-white dark:bg-slate-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-slate-700 group flex flex-col"
             >
-              <div className="p-5">
-                {/* Header */}
+              <div className="p-5 flex flex-col flex-grow">
                 <div className="flex justify-between items-start mb-4">
                   <h3 className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-pink-600 group-hover:to-purple-600 group-hover:bg-clip-text transition-all duration-300">
                     {color.name}
@@ -162,7 +161,6 @@ const ColorUtilities = () => {
                   </span>
                 </div>
 
-                {/* Large Color Preview */}
                 <div className="mb-4 rounded-xl overflow-hidden border-2 border-gray-200 dark:border-slate-600 shadow-md">
                   {color.type === "gradient" ? (
                     <div
@@ -171,7 +169,10 @@ const ColorUtilities = () => {
                     >
                       <div className="absolute inset-0 bg-black/0 group-hover/preview:bg-black/10 transition-all duration-300 flex items-center justify-center">
                         <motion.button
-                          whileHover={{ scale: 1.05,transition: { duration: 0.3 }}}
+                          whileHover={{
+                            scale: 1.05,
+                            transition: { duration: 0.3 },
+                          }}
                           whileTap={{ scale: 0.95 }}
                           onClick={() =>
                             handleCopyColor(
@@ -206,12 +207,11 @@ const ColorUtilities = () => {
                   )}
                 </div>
 
-                {/* Color Swatches with HEX codes */}
                 <div className="grid grid-cols-5 gap-2 mb-4">
                   {color.colors.map((colorHex, colorIndex) => (
                     <motion.div
                       key={colorIndex}
-                      whileHover={{ scale: 1.1,transition: { duration: 0.3 } }}
+                      whileHover={{ scale: 1.1, transition: { duration: 0.3 } }}
                       whileTap={{ scale: 0.95 }}
                       transition={{ duration: 0.2 }}
                       className="text-center relative group/swatch"
@@ -223,7 +223,6 @@ const ColorUtilities = () => {
                           handleCopyColor(colorHex, "singlehex", colorHex)
                         }
                       >
-                        {/* Copy icon overlay */}
                         <div className="absolute inset-0 bg-black/0 group-hover/swatch:bg-black/20 transition-all duration-300 flex items-center justify-center">
                           <MdOutlineContentCopy className="text-white text-sm opacity-0 group-hover/swatch:opacity-100 transition-opacity duration-300 drop-shadow" />
                         </div>
@@ -235,10 +234,9 @@ const ColorUtilities = () => {
                   ))}
                 </div>
 
-                {/* Copy Action Buttons */}
-                <div className="flex flex-wrap gap-2 mb-4">
+                <div className="flex flex-wrap gap-2 mb-4 mt-auto">
                   <motion.button
-                    whileHover={{ scale: 1.03,transition: { duration: 0.3 } }}
+                    whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
                     whileTap={{ scale: 0.97 }}
                     transition={{ duration: 0.2 }}
                     onClick={() =>
@@ -251,7 +249,10 @@ const ColorUtilities = () => {
                   </motion.button>
                   {color.type === "gradient" && (
                     <motion.button
-                      whileHover={{ scale: 1.03,transition: { duration: 0.3 } }}
+                      whileHover={{
+                        scale: 1.03,
+                        transition: { duration: 0.3 },
+                      }}
                       whileTap={{ scale: 0.97 }}
                       transition={{ duration: 0.2 }}
                       onClick={() =>
@@ -265,7 +266,6 @@ const ColorUtilities = () => {
                   )}
                 </div>
 
-                {/* Tags and Contributor */}
                 <div className="flex justify-between items-center flex-wrap gap-2">
                   <div className="flex flex-wrap gap-1">
                     {color.tags.map((tag) => (
@@ -297,12 +297,11 @@ const ColorUtilities = () => {
           ))}
         </div>
 
-        {/* How to Contribute Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="mt-12 bg-white dark:bg-slate-800 rounded-xl shadow-xl p-6 border border-gray-200 dark:border-slate-700"
+          className="mt-16 bg-white dark:bg-slate-800 rounded-xl shadow-xl p-8 border border-gray-200 dark:border-slate-700"
         >
           <h2 className="text-2xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent mb-4">
             How to Contribute Colors
@@ -312,7 +311,7 @@ const ColorUtilities = () => {
               Share your beautiful color palettes and gradients with the
               community:
             </p>
-            <ol className="list-decimal list-inside space-y-2 text-gray-600 dark:text-gray-300 text-sm">
+            <ol className="list-decimal list-inside space-y-2 text-gray-600 dark:text-gray-300">
               <li className="pl-1">
                 Edit{" "}
                 <code className="px-2 py-0.5 bg-gray-100 dark:bg-slate-700 rounded text-sm text-pink-600 dark:text-pink-400 font-mono">
@@ -325,11 +324,11 @@ const ColorUtilities = () => {
               <li className="pl-1">Include type, tags, and your username</li>
               <li className="pl-1">Submit a pull request</li>
             </ol>
-            <div className="mt-4 p-4 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-slate-900 dark:to-slate-800 rounded-lg border border-gray-200 dark:border-slate-700">
-              <p className="text-xs font-semibold text-gray-700 dark:text-gray-300 mb-2">
+            <div className="mt-6 p-6 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-slate-900 dark:to-slate-800 rounded-xl border border-gray-200 dark:border-slate-700">
+              <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
                 Example Format:
               </p>
-              <pre className="text-xs text-gray-700 dark:text-gray-300 overflow-x-auto">
+              <pre className="text-sm text-gray-700 dark:text-gray-300 overflow-x-auto">
                 {`// For color palette
 {
   "name": "Your Palette Name",
