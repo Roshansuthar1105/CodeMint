@@ -1,5 +1,5 @@
-// src/pages/CSSSnippets/CSSSnippets.jsx
 import { useState } from "react";
+// eslint-disable-next-line
 import { motion } from "framer-motion";
 import snippetsData from "../../data/snippets.json";
 import { copyToClipboard } from "../../utils/copyToClipboard";
@@ -42,7 +42,6 @@ const CSSSnippets = () => {
           </p>
         </motion.div>
 
-        {/* Filters and Search */}
         <div className="flex flex-col md:flex-row gap-4 mb-8">
           <div className="flex flex-wrap gap-2">
             {types.map((type) => (
@@ -68,7 +67,6 @@ const CSSSnippets = () => {
           />
         </div>
 
-        {/* Snippets Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {filteredSnippets.map((snippet, index) => (
             <motion.div
@@ -88,7 +86,6 @@ const CSSSnippets = () => {
                   </span>
                 </div>
 
-                {/* Preview Box */}
                 <div className="mb-4 p-4 bg-gray-100 dark:bg-slate-700 rounded-lg border border-gray-200 dark:border-gray-600">
                   <div className=" cursor-pointer flex justify-center items-center min-h-[80px]">
                     <div
@@ -109,9 +106,8 @@ const CSSSnippets = () => {
                   </div>
                 </div>
 
-                {/* CSS Code */}
-                <div className="bg-gray-900 rounded-lg p-4 mb-4">
-                  <pre className="text-green-400 text-sm overflow-x-auto">
+                <div className="bg-gray-900 rounded-lg p-4 mb-4 overflow-x-auto max-w-full custom-scrollbar">
+                  <pre className="text-green-400 text-sm">
                     <code>{snippet.css}</code>
                   </pre>
                 </div>
@@ -127,10 +123,21 @@ const CSSSnippets = () => {
                       </span>
                     ))}
                   </div>
-                  <a className="text-sm text-gray-500 dark:text-gray-400 " href={snippet.contributor_github ? snippet.contributor_github : "https://github.com/roshansuthar1105"} target="_blank" >
-                    by <span className=" hover:text-purple-400 cursor-pointer hover:underline " > {snippet.contributor} </span>
+                  <a
+                    className="text-sm text-gray-500 dark:text-gray-400 "
+                    href={
+                      snippet.contributor_github
+                        ? snippet.contributor_github
+                        : "https://github.com/roshansuthar1105"
+                    }
+                    target="_blank"
+                  >
+                    by{" "}
+                    <span className=" hover:text-purple-400 cursor-pointer hover:underline ">
+                      {" "}
+                      {snippet.contributor}{" "}
+                    </span>
                   </a>
-
                 </div>
               </div>
 
@@ -146,7 +153,6 @@ const CSSSnippets = () => {
           ))}
         </div>
 
-        {/* How to Contribute Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -168,7 +174,7 @@ const CSSSnippets = () => {
               <li>Include the CSS code, type, tags, and your username</li>
               <li>Submit a pull request</li>
             </ol>
-            <div className="mt-4 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg">
+            <div className="mt-4 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg overflow-x-auto custom-scrollbar">
               <pre className="text-sm text-gray-700 dark:text-gray-300">
                 {`{
   "title": "Your Snippet Name",

@@ -1,17 +1,13 @@
-// src/pages/ComponentsGallery/ComponentsGallery.jsx
 import { useState, useEffect } from "react";
+// eslint-disable-next-line
 import { motion } from "framer-motion";
 import componentsData from "../../data/components.json";
 import { copyToClipboard } from "../../utils/copyToClipboard";
-
-// Vite's glob import - this gets all .jsx files in the components directory
+// eslint-disable-next-line
 const componentModules = import.meta.glob("./components/*.jsx", {
   eager: true,
   query: "?raw",
 });
-
-// Alternative: if the above doesn't work, use this:
-// const componentModules = import.meta.glob('./components/*.jsx', { eager: true })
 
 const ComponentsGallery = () => {
   const [components, setComponents] = useState([]);
@@ -21,17 +17,14 @@ const ComponentsGallery = () => {
   useEffect(() => {
     const loadComponents = async () => {
       try {
-        // Load component modules
         const modules = await Promise.all(
           componentsData.map(async (comp) => {
             try {
-              // Method 1: Using dynamic import with raw query
               const module = await import(`./components/${comp.path}.jsx?raw`);
               return { ...comp, sourceCode: module.default };
             } catch (error) {
               console.warn(`Failed to load source for ${comp.path}:`, error);
 
-              // Method 2: Fallback to static analysis
               try {
                 const response = await fetch(
                   `/src/pages/ComponentsGallery/components/${comp.path}.jsx`
@@ -49,7 +42,6 @@ const ComponentsGallery = () => {
           })
         );
 
-        // Load components for display
         const displayComponents = await Promise.all(
           componentsData.map(async (comp) => {
             try {
@@ -67,7 +59,6 @@ const ComponentsGallery = () => {
 
         setComponents(displayComponents);
 
-        // Create source code mapping
         const codeMap = {};
         modules.forEach((module) => {
           codeMap[module.path] = module.sourceCode;
@@ -92,7 +83,6 @@ const ComponentsGallery = () => {
   const handleCopyCode = async (componentPath) => {
     const sourceCode = sourceCodes[componentPath];
     if (sourceCode && sourceCode !== "// Source code not available") {
-      // Clean the source code - remove Vite specific code
       const cleanCode = cleanSourceCode(sourceCode);
       await copyToClipboard(cleanCode);
     } else {
@@ -100,27 +90,22 @@ const ComponentsGallery = () => {
     }
   };
 
-  // Function to clean Vite-specific code from source
   const cleanSourceCode = (code) => {
-    // Remove Vite's hot module replacement code
     let cleanCode = code.replace(/import\.meta\.hot.*?}\s*$/s, "");
 
-    // Remove source map comments
     cleanCode = cleanCode.replace(/\/\/# sourceMappingURL=.*$/gm, "");
 
-    // Remove Vite preamble
     cleanCode = cleanCode.replace(/import.*vite.*client.*/g, "");
     cleanCode = cleanCode.replace(/import.*jsxDevRuntime.*/g, "");
     cleanCode = cleanCode.replace(/\$RefreshReg\$.*/g, "");
     cleanCode = cleanCode.replace(/\$RefreshSig\$.*/g, "");
 
-    // Trim extra whitespace
     return cleanCode.trim();
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 dark:from-slate-900 dark:to-slate-800 py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -135,7 +120,6 @@ const ComponentsGallery = () => {
           </p>
         </motion.div>
 
-        {/* Tag Filters */}
         <div className="flex flex-wrap gap-2 justify-center mb-8">
           {allTags.map((tag) => (
             <button
@@ -158,24 +142,23 @@ const ComponentsGallery = () => {
           ))}
         </div>
 
-        {/* Components Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {filteredComponents.map((component, index) => (
             <motion.div
               key={component.title}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-slate-700 group"
+              className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-slate-700 group flex flex-col"
             >
-              <div className="p-8 border-b border-gray-200 dark:border-slate-700 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-slate-700 dark:to-slate-600 flex justify-center items-center min-h-[150px]">
+              <div className="p-8 border-b border-gray-200 dark:border-slate-700 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-slate-700 dark:to-slate-600 flex justify-center items-center min-h-[180px]">
                 <component.Component />
               </div>
-              <div className="p-6 bg-white dark:bg-slate-800">
+              <div className="p-6 bg-white dark:bg-slate-800 flex flex-col flex-grow">
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-pink-600 group-hover:bg-clip-text transition-all">
                   {component.title}
                 </h3>
-                <div className="flex flex-wrap gap-1 mb-3">
+                <div className="flex flex-wrap gap-1 mb-4">
                   {component.tags.map((tag) => (
                     <span
                       key={tag}
@@ -185,7 +168,7 @@ const ComponentsGallery = () => {
                     </span>
                   ))}
                 </div>
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-center mt-auto">
                   <a
                     className="text-sm text-gray-500 dark:text-gray-400 "
                     href={
@@ -194,6 +177,7 @@ const ComponentsGallery = () => {
                         : "https://github.com/roshansuthar1105"
                     }
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
                     by{" "}
                     <span className=" hover:text-purple-400 cursor-pointer hover:underline ">
@@ -208,7 +192,7 @@ const ComponentsGallery = () => {
                       sourceCodes[component.path] ===
                         "// Source code not available"
                     }
-                    className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-105 hover:shadow-lg"
+                    className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-105 hover:shadow-lg"
                   >
                     Copy Code
                   </button>
@@ -218,7 +202,6 @@ const ComponentsGallery = () => {
           ))}
         </div>
 
-        {/* How to Contribute Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

@@ -1,35 +1,36 @@
-// src/pages/Contribute/Contribute.jsx
 import { useState, useCallback } from "react";
-import { motion } from "framer-motion";
+// eslint-disable-next-line
+import { motion } from "motion/react";
 import { FaGithub, FaCode, FaPalette, FaMagic } from "react-icons/fa";
 import { RiGradienterLine } from "react-icons/ri";
-import toast from "react-hot-toast";
+import ClipboardButton from "../../components/ClipboardButton";
+
 const ContributionTypeSelector = ({ selectedType, onTypeChange }) => {
   const types = [
     {
       id: "effect",
       name: "CSS Effect",
       icon: FaMagic,
-      description: "Interactive CSS effects and animations"
+      description: "Interactive CSS effects and animations",
     },
     {
       id: "snippet",
       name: "CSS Snippet",
       icon: FaCode,
-      description: "Reusable CSS code snippets"
+      description: "Reusable CSS code snippets",
     },
     {
       id: "palette",
       name: "Color Palette",
       icon: FaPalette,
-      description: "Beautiful color combinations"
+      description: "Beautiful color combinations",
     },
     {
       id: "gradient",
       name: "Gradient",
       icon: RiGradienterLine,
-      description: "Smooth color gradients"
-    }
+      description: "Smooth color gradients",
+    },
   ];
 
   return (
@@ -49,11 +50,13 @@ const ContributionTypeSelector = ({ selectedType, onTypeChange }) => {
             }`}
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className={`p-2 rounded-lg ${
-                selectedType === type.id
-                  ? "bg-purple-600 text-white"
-                  : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400"
-              }`}>
+              <div
+                className={`p-2 rounded-lg ${
+                  selectedType === type.id
+                    ? "bg-purple-600 text-white"
+                    : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400"
+                }`}
+              >
                 <IconComponent className="w-5 h-5" />
               </div>
               <h3 className="font-semibold text-gray-900 dark:text-white">
@@ -73,7 +76,7 @@ const ContributionTypeSelector = ({ selectedType, onTypeChange }) => {
 const EffectForm = ({ formData, onFormChange, onJsonOutput }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     const jsonOutput = {
       name: formData.name,
       type: formData.type,
@@ -83,7 +86,10 @@ const EffectForm = ({ formData, onFormChange, onJsonOutput }) => {
       js: formData.js,
       contributor: formData.contributor,
       contributor_github: formData.contributor_github,
-      tags: formData.tags.split(",").map(tag => tag.trim()).filter(tag => tag)
+      tags: formData.tags
+        .split(",")
+        .map((tag) => tag.trim())
+        .filter((tag) => tag),
     };
 
     onJsonOutput(jsonOutput);
@@ -231,12 +237,21 @@ const EffectForm = ({ formData, onFormChange, onJsonOutput }) => {
             onFormChange("name", "Hover Underline");
             onFormChange("type", "interaction");
             onFormChange("previewClass", "hover-underline");
-            onFormChange("css", `.hover-underline {\n  position: relative;\n  text-decoration: none;\n  color: #fff;\n  font-size: 1.2rem;\n  padding: 10px 0;\n}\n.hover-underline::after {\n  content: '';\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  width: 0;\n  height: 2px;\n  background: linear-gradient(45deg, #667eea, #764ba2);\n  transition: width 0.3s ease;\n}\n.hover-underline:hover::after {\n  width: 100%;\n}`);
-            onFormChange("html", '<a href="#" class="hover-underline">Hover to underline</a>');
+            onFormChange(
+              "css",
+              `.hover-underline {\n  position: relative;\n  text-decoration: none;\n  color: #fff;\n  font-size: 1.2rem;\n  padding: 10px 0;\n}\n.hover-underline::after {\n  content: '';\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  width: 0;\n  height: 2px;\n  background: linear-gradient(45deg, #667eea, #764ba2);\n  transition: width 0.3s ease;\n}\n.hover-underline:hover::after {\n  width: 100%;\n}`
+            );
+            onFormChange(
+              "html",
+              '<a href="#" class="hover-underline">Hover to underline</a>'
+            );
             onFormChange("js", "");
             onFormChange("tags", "hover, underline, text, interaction");
             onFormChange("contributor", "Roshan Suthar");
-            onFormChange("contributor_github", "https://github.com/roshansuthar1105");
+            onFormChange(
+              "contributor_github",
+              "https://github.com/roshansuthar1105"
+            );
           }}
           className="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-medium transition-colors duration-200"
         >
@@ -247,7 +262,7 @@ const EffectForm = ({ formData, onFormChange, onJsonOutput }) => {
   );
 };
 
-const JsonOutput = ({ jsonOutput, onCopy }) => {
+const JsonOutput = ({ jsonOutput }) => {
   if (!jsonOutput) return null;
 
   return (
@@ -258,18 +273,14 @@ const JsonOutput = ({ jsonOutput, onCopy }) => {
     >
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-lg font-semibold text-white">Generated JSON</h3>
-        <button
-          onClick={onCopy}
-          className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-sm font-medium transition-colors duration-200"
-        >
-          Copy JSON
-        </button>
+        <ClipboardButton textToCopy={jsonOutput} label="Copy JSON" />
       </div>
       <pre className="text-green-400 text-sm overflow-x-auto">
         <code>{JSON.stringify(jsonOutput, null, 2)}</code>
       </pre>
       <p className="text-gray-400 text-sm mt-3">
-        Copy this JSON and add it to the appropriate data file in your pull request.
+        Copy this JSON and add it to the appropriate data file in your pull
+        request.
       </p>
     </motion.div>
   );
@@ -286,28 +297,17 @@ const Contribute = () => {
     js: "",
     contributor: "",
     contributor_github: "",
-    tags: ""
+    tags: "",
   });
   const [jsonOutput, setJsonOutput] = useState(null);
 
   const handleFormChange = useCallback((field, value) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
   }, []);
 
   const handleJsonOutput = useCallback((output) => {
     setJsonOutput(output);
   }, []);
-
-  const handleCopyJson = useCallback(async () => {
-    if (jsonOutput) {
-      try {
-        await navigator.clipboard.writeText(JSON.stringify(jsonOutput, null, 2));
-        toast.success("JSON copied to clipboard!")
-      } catch (err) {
-        console.error("Failed to copy JSON: ", err);
-      }
-    }
-  }, [jsonOutput]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800 py-12">
@@ -321,8 +321,9 @@ const Contribute = () => {
             Contribute to Codemint
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Share your creative components, effects, and utilities with the community.
-            Fill out the form below to generate the proper JSON format for your contribution.
+            Share your creative components, effects, and utilities with the
+            community. Fill out the form below to generate the proper JSON
+            format for your contribution.
           </p>
         </motion.div>
 
@@ -341,7 +342,7 @@ const Contribute = () => {
               onJsonOutput={handleJsonOutput}
             />
           )}
-          
+
           {/* Add similar form components for other types (snippet, palette, gradient) */}
           {selectedType !== "effect" && (
             <motion.div
@@ -356,14 +357,15 @@ const Contribute = () => {
                 Coming Soon
               </h3>
               <p className="text-gray-600 dark:text-gray-300">
-                {selectedType.charAt(0).toUpperCase() + selectedType.slice(1)} contribution form is under development.
+                {selectedType.charAt(0).toUpperCase() + selectedType.slice(1)}{" "}
+                contribution form is under development.
               </p>
             </motion.div>
           )}
         </div>
 
         {/* JSON Output */}
-        <JsonOutput jsonOutput={jsonOutput} onCopy={handleCopyJson} />
+        <JsonOutput jsonOutput={jsonOutput} />
 
         {/* Instructions */}
         <motion.div
@@ -383,7 +385,7 @@ const Contribute = () => {
             <li>Submit a pull request with a clear description</li>
             <li>Our team will review and merge your contribution</li>
           </ol>
-          
+
           <div className="mt-4 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg">
             <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
               <FaGithub className="w-4 h-4" />
